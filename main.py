@@ -20,6 +20,10 @@ TEXT = (
 
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 1000:
+        raise ValueError(
+            f"entry text must be 1-1000 characters, got {len(TEXT)}"
+        )
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
